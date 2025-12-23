@@ -57,11 +57,25 @@ public struct FileTreeView: View {
 
     private var fileList: some View {
         List(viewModel.filteredFiles, selection: $viewModel.selectedFile) { file in
-            FileTreeRow(file: file, isSelected: viewModel.selectedFile?.id == file.id)
-                .tag(file)
-                .onTapGesture {
-                    viewModel.selectFile(file)
+            FileTreeRow(
+                file: file,
+                isSelected: viewModel.selectedFile?.id == file.id,
+                isStaged: viewModel.isFileStaged(file),
+                onStage: {
+                    Task {
+                        await viewModel.stageFile(file)
+                    }
+                },
+                onUnstage: {
+                    Task {
+                        await viewModel.unstageFile(file)
+                    }
                 }
+            )
+            .tag(file)
+            .onTapGesture {
+                viewModel.selectFile(file)
+            }
         }
         .listStyle(.sidebar)
     }

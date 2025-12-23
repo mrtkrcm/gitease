@@ -28,4 +28,19 @@ public protocol GitRepositoryProtocol: Sendable {
     /// - Returns: Array of diff files
     /// - Throws: GitRepositoryError if operation fails
     func getDiff(from: String, to: String) async throws -> [DiffFile]
+
+    /// Stage a file for commit
+    /// - Parameter filePath: Path to the file to stage (relative to repository root)
+    /// - Throws: GitRepositoryError if staging fails
+    func stageFile(at filePath: String) async throws
+
+    /// Unstage a file
+    /// - Parameter filePath: Path to the file to unstage (relative to repository root)
+    /// - Throws: GitRepositoryError if unstaging fails
+    func unstageFile(at filePath: String) async throws
+
+    /// Get list of staged files
+    /// - Returns: Array of file paths that are staged
+    /// - Throws: GitRepositoryError if operation fails
+    func getStagedFiles() async throws -> [String]
 }

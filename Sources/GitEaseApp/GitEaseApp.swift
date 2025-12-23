@@ -52,7 +52,12 @@ struct ContentView: View {
         }
         .task {
             // Initialize view model on main actor
-            viewModel = DiffReviewViewModel(loadDiffUseCase: container.loadDiffUseCase)
+            viewModel = DiffReviewViewModel(
+                loadDiffUseCase: container.loadDiffUseCase,
+                transformToSideBySideUseCase: container.transformToSideBySideUseCase,
+                stageFileUseCase: container.stageFileUseCase,
+                unstageFileUseCase: container.unstageFileUseCase
+            )
         }
         .frame(minWidth: 900, minHeight: 600)
     }

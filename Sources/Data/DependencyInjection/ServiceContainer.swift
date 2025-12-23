@@ -8,6 +8,7 @@ public final class ServiceContainer {
 
     public let processExecutor: ProcessExecutor
     public let diffParser: UnifiedDiffParser
+    public let syntaxHighlighter: SyntaxHighlighter
 
     // MARK: - Repositories
 
@@ -16,6 +17,13 @@ public final class ServiceContainer {
     // MARK: - Use Cases
 
     public let loadDiffUseCase: LoadDiffUseCase
+    public let transformToSideBySideUseCase: TransformToSideBySideUseCase
+    public let stageFileUseCase: StageFileUseCase
+    public let unstageFileUseCase: UnstageFileUseCase
+
+    // MARK: - Utilities
+
+    public let languageDetector: LanguageDetector
 
     // MARK: - Initialization
 
@@ -23,6 +31,8 @@ public final class ServiceContainer {
         // Initialize infrastructure
         self.processExecutor = ProcessExecutor()
         self.diffParser = UnifiedDiffParser()
+        self.syntaxHighlighter = SyntaxHighlighter()
+        self.languageDetector = LanguageDetector()
 
         // Initialize repositories
         self.gitRepository = GitRepository(
@@ -32,5 +42,8 @@ public final class ServiceContainer {
 
         // Initialize use cases
         self.loadDiffUseCase = LoadDiffUseCase(repository: gitRepository)
+        self.transformToSideBySideUseCase = TransformToSideBySideUseCase()
+        self.stageFileUseCase = StageFileUseCase(repository: gitRepository)
+        self.unstageFileUseCase = UnstageFileUseCase(repository: gitRepository)
     }
 }

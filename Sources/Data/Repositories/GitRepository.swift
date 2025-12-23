@@ -108,4 +108,47 @@ public actor GitRepository: GitRepositoryProtocol {
 
         return try diffParser.parse(diffOutput)
     }
+
+    public func stageFile(at filePath: String) async throws {
+        guard let repositoryPath else {
+            throw GitRepositoryError.repositoryNotOpen
+        }
+
+        _ = try await processExecutor.execute(
+            command: "git",
+            arguments: ["add", filePath],
+            workingDirectory: repositoryPath
+        )
+    }
+
+    public func unstageFile(at filePath: String) async throws {
+        guard let repositoryPath else {
+            throw GitRepositoryError.repositoryNotOpen
+        }
+
+        _ = try await processExecutor.execute(
+            command: "git",
+            arguments: ["restore", "--staged", filePath],
+            workingDirectory: repositoryPath
+        )
+    }
+
+    public func getStagedFiles() async throws -> [String] {
+        guard let repositoryPath else {
+            throw GitRepositoryError.repositoryNotOpen
+        }
+
+        let output = try await processExecutor.execute(
+            command: "git",
+            arguments: ["diff", "--name-only", "--cached"],
+            workingDirectory: repositoryPath
+        )
+
+        let trimmed = output.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            return []
+        }
+
+        return trimmed.components(separatedBy: "\n")
+    }
 }

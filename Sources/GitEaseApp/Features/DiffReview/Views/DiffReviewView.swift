@@ -36,6 +36,17 @@ public struct DiffReviewView: View {
         .toolbar {
             ToolbarItem(placement: .automatic) {
                 Button {
+                    viewModel.toggleDiffView()
+                } label: {
+                    Label(
+                        viewModel.useSideBySideView ? "Unified View" : "Side-by-Side View",
+                        systemImage: viewModel.useSideBySideView ? "square.split.1x2" : "square.split.2x1"
+                    )
+                }
+            }
+
+            ToolbarItem(placement: .automatic) {
+                Button {
                     Task {
                         await viewModel.refresh(repositoryPath: repositoryPath)
                     }
@@ -43,7 +54,42 @@ public struct DiffReviewView: View {
                     Label("Refresh", systemImage: "arrow.clockwise")
                 }
                 .disabled(viewModel.isLoading)
+                .keyboardShortcut("r", modifiers: .command)
             }
+        }
+        .onAppear {
+            // Add keyboard shortcuts
+            NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+                handleKeyPress(event)
+                return event
+            }
+        }
+    }
+
+    // MARK: - Keyboard Shortcuts
+
+    private func handleKeyPress(_ event: NSEvent) {
+        // ⌘S: Stage selected file
+        if event.modifierFlags.contains(.command) && event.charactersIgnoringModifiers == "s" {
+            if let file = viewModel.selectedFile {
+                Task {
+                    await viewModel.stageFile(file)
+                }
+            }
+        }
+
+        // ⌘U: Unstage selected file
+        if event.modifierFlags.contains(.command) && event.charactersIgnoringModifiers == "u" {
+            if let file = viewModel.selectedFile {
+                Task {
+                    await viewModel.unstageFile(file)
+                }
+            }
+        }
+
+        // ⌘T: Toggle diff view
+        if event.modifierFlags.contains(.command) && event.charactersIgnoringModifiers == "t" {
+            viewModel.toggleDiffView()
         }
     }
 }
@@ -122,6 +168,16 @@ struct DiffDetailView: View {
     // MARK: - Diff Content
 
     private func diffContent(for file: DiffFile) -> some View {
+        Group {
+            if viewModel.useSideBySideView {
+                sideBySideDiffView()
+            } else {
+                unifiedDiffView(for: file)
+            }
+        }
+    }
+
+    private func unifiedDiffView(for file: DiffFile) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(file.hunks) { hunk in
                 hunkView(hunk: hunk)
@@ -129,16 +185,98 @@ struct DiffDetailView: View {
         }
     }
 
+    private func sideBySideDiffView() -> some View {
+        let sideBySideLines = viewModel.getSideBySideLines()
+
+        return VStack(alignment: .leading, spacing: 0) {
+            ForEach(sideBySideLines) { line in
+                sideBySideLineView(line: line)
+            }
+        }
+    }
+
+    private func sideBySideLineView(line: SideBySideLine) -> some View {
+        HStack(spacing: 0) {
+            // Left side (old/deletions)
+            HStack(spacing: 0) {
+                // Left line number
+                Text(line.leftLineNumber.map(String.init) ?? "")
+                    .font(Theme.Typography.lineNumber)
+                    .foregroundStyle(Theme.Colors.textTertiary)
+                    .frame(width: 50, alignment: .trailing)
+                    .padding(.trailing, Theme.Spacing.sm)
+
+                // Left content
+                if let leftContent = line.leftContent {
+                    HStack(spacing: Theme.Spacing.xs) {
+                        Text(line.type == .deletion ? "-" : " ")
+                            .font(Theme.Typography.code)
+                            .foregroundStyle(line.type == .deletion ? Theme.Colors.deletion : .clear)
+                            .fontWeight(.semibold)
+
+                        Text(leftContent)
+                            .font(Theme.Typography.code)
+                            .foregroundStyle(Theme.Colors.textPrimary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Spacer()
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Theme.Spacing.xxs)
+            .padding(.horizontal, Theme.Spacing.sm)
+            .background(line.type == .deletion ? Theme.Colors.deletion.opacity(0.1) : Color.clear)
+
+            // Divider between sides
+            Divider()
+                .frame(width: 1)
+                .background(Theme.Colors.textTertiary.opacity(0.2))
+
+            // Right side (new/additions)
+            HStack(spacing: 0) {
+                // Right line number
+                Text(line.rightLineNumber.map(String.init) ?? "")
+                    .font(Theme.Typography.lineNumber)
+                    .foregroundStyle(Theme.Colors.textTertiary)
+                    .frame(width: 50, alignment: .trailing)
+                    .padding(.trailing, Theme.Spacing.sm)
+
+                // Right content
+                if let rightContent = line.rightContent {
+                    HStack(spacing: Theme.Spacing.xs) {
+                        Text(line.type == .addition ? "+" : " ")
+                            .font(Theme.Typography.code)
+                            .foregroundStyle(line.type == .addition ? Theme.Colors.addition : .clear)
+                            .fontWeight(.semibold)
+
+                        Text(rightContent)
+                            .font(Theme.Typography.code)
+                            .foregroundStyle(Theme.Colors.textPrimary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Spacer()
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Theme.Spacing.xxs)
+            .padding(.horizontal, Theme.Spacing.sm)
+            .background(line.type == .addition ? Theme.Colors.addition.opacity(0.1) : Color.clear)
+        }
+        .background(line.type == .context ? Color.clear : Color(nsColor: .controlBackgroundColor).opacity(0.3))
+    }
+
     private func hunkView(hunk: DiffHunk) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             // Hunk header
             Text(hunk.header)
-                .font(.system(.caption, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 4)
+                .font(Theme.Typography.codeSmall)
+                .foregroundStyle(Theme.Colors.textTertiary)
+                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.xs)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(nsColor: .separatorColor).opacity(0.5))
+                .background(Theme.Colors.backgroundTertiary)
 
             // Hunk lines
             ForEach(hunk.lines) { line in
@@ -151,31 +289,33 @@ struct DiffDetailView: View {
         HStack(spacing: 0) {
             // Old line number
             Text(line.oldLineNumber.map(String.init) ?? "")
-                .font(.system(.caption, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .frame(width: 40, alignment: .trailing)
-                .padding(.trailing, 8)
+                .font(Theme.Typography.lineNumber)
+                .foregroundStyle(Theme.Colors.textTertiary)
+                .frame(width: 50, alignment: .trailing)
+                .padding(.trailing, Theme.Spacing.sm)
 
             // New line number
             Text(line.newLineNumber.map(String.init) ?? "")
-                .font(.system(.caption, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .frame(width: 40, alignment: .trailing)
-                .padding(.trailing, 12)
+                .font(Theme.Typography.lineNumber)
+                .foregroundStyle(Theme.Colors.textTertiary)
+                .frame(width: 50, alignment: .trailing)
+                .padding(.trailing, Theme.Spacing.md)
 
             // Line content with symbol
-            HStack(spacing: 4) {
+            HStack(spacing: Theme.Spacing.xs) {
                 Text(line.type.symbol)
-                    .font(.system(.body, design: .monospaced))
+                    .font(Theme.Typography.code)
                     .foregroundStyle(lineColor(for: line.type))
+                    .fontWeight(.semibold)
 
                 Text(line.content)
-                    .font(.system(.body, design: .monospaced))
+                    .font(Theme.Typography.code)
+                    .foregroundStyle(Theme.Colors.textPrimary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.vertical, 2)
-        .padding(.horizontal, 8)
+        .padding(.vertical, Theme.Spacing.xxs)
+        .padding(.horizontal, Theme.Spacing.sm)
         .background(lineBackground(for: line.type))
     }
 

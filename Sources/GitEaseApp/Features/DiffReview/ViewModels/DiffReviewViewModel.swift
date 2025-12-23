@@ -9,6 +9,9 @@ public final class DiffReviewViewModel {
     // MARK: - Dependencies
 
     private let loadDiffUseCase: LoadDiffUseCase
+    private let transformToSideBySideUseCase: TransformToSideBySideUseCase
+    private let stageFileUseCase: StageFileUseCase
+    private let unstageFileUseCase: UnstageFileUseCase
 
     // MARK: - State
 
@@ -17,6 +20,8 @@ public final class DiffReviewViewModel {
     public var searchText: String = ""
     public var isLoading: Bool = false
     public var errorMessage: String?
+    public var stagedFiles: Set<String> = []
+    public var useSideBySideView: Bool = true
 
     // MARK: - Computed Properties
 
@@ -51,8 +56,16 @@ public final class DiffReviewViewModel {
 
     // MARK: - Initialization
 
-    public init(loadDiffUseCase: LoadDiffUseCase) {
+    public init(
+        loadDiffUseCase: LoadDiffUseCase,
+        transformToSideBySideUseCase: TransformToSideBySideUseCase,
+        stageFileUseCase: StageFileUseCase,
+        unstageFileUseCase: UnstageFileUseCase
+    ) {
         self.loadDiffUseCase = loadDiffUseCase
+        self.transformToSideBySideUseCase = transformToSideBySideUseCase
+        self.stageFileUseCase = stageFileUseCase
+        self.unstageFileUseCase = unstageFileUseCase
     }
 
     // MARK: - Actions
@@ -92,5 +105,43 @@ public final class DiffReviewViewModel {
     /// Refresh the diff
     public func refresh(repositoryPath: String) async {
         await loadDiff(repositoryPath: repositoryPath)
+    }
+
+    /// Stage a file
+    public func stageFile(_ file: DiffFile) async {
+        do {
+            let filePath = file.displayPath
+            try await stageFileUseCase.execute(filePath: filePath)
+            stagedFiles.insert(filePath)
+        } catch {
+            errorMessage = "Failed to stage file: \(error.localizedDescription)"
+        }
+    }
+
+    /// Unstage a file
+    public func unstageFile(_ file: DiffFile) async {
+        do {
+            let filePath = file.displayPath
+            try await unstageFileUseCase.execute(filePath: filePath)
+            stagedFiles.remove(filePath)
+        } catch {
+            errorMessage = "Failed to unstage file: \(error.localizedDescription)"
+        }
+    }
+
+    /// Check if a file is staged
+    public func isFileStaged(_ file: DiffFile) -> Bool {
+        stagedFiles.contains(file.displayPath)
+    }
+
+    /// Transform selected file to side-by-side lines
+    public func getSideBySideLines() -> [SideBySideLine] {
+        guard let file = selectedFile else { return [] }
+        return transformToSideBySideUseCase.execute(file: file)
+    }
+
+    /// Toggle between unified and side-by-side view
+    public func toggleDiffView() {
+        useSideBySideView.toggle()
     }
 }
