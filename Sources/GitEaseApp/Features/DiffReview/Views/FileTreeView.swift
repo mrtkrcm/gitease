@@ -5,6 +5,7 @@ import Data
 /// View displaying the list of changed files
 public struct FileTreeView: View {
     @Bindable var viewModel: DiffReviewViewModel
+    @State private var useCollapsibleView: Bool = true
 
     public init(viewModel: DiffReviewViewModel) {
         self.viewModel = viewModel
@@ -17,6 +18,12 @@ public struct FileTreeView: View {
 
             Divider()
 
+            // File list header with statistics
+            if !viewModel.isLoading && viewModel.errorMessage == nil && !viewModel.filteredFiles.isEmpty {
+                fileListHeader
+                Divider()
+            }
+
             // File list
             if viewModel.isLoading {
                 loadingView
@@ -25,7 +32,11 @@ public struct FileTreeView: View {
             } else if viewModel.filteredFiles.isEmpty {
                 emptyView
             } else {
-                fileList
+                if useCollapsibleView {
+                    collapsibleFileList
+                } else {
+                    compactFileList
+                }
             }
         }
     }
@@ -53,9 +64,86 @@ public struct FileTreeView: View {
         .padding(8)
     }
 
-    // MARK: - File List
+    // MARK: - File List Header
 
-    private var fileList: some View {
+    private var fileListHeader: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("\(viewModel.filteredFiles.count) files changed")
+                    .font(Theme.Typography.caption)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Theme.Colors.textPrimary)
+
+                if let stats = viewModel.diffResult?.statistics {
+                    HStack(spacing: Theme.Spacing.sm) {
+                        Text("+\(stats.linesAdded)")
+                            .font(Theme.Typography.caption)
+                            .foregroundStyle(Theme.Colors.addition)
+                        Text("-\(stats.linesDeleted)")
+                            .font(Theme.Typography.caption)
+                            .foregroundStyle(Theme.Colors.deletion)
+                    }
+                }
+            }
+
+            Spacer()
+
+            // Toggle view button
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    useCollapsibleView.toggle()
+                }
+            } label: {
+                Image(systemName: useCollapsibleView ? "list.bullet" : "list.bullet.indent")
+                    .font(.system(size: 14))
+                    .foregroundStyle(Theme.Colors.textSecondary)
+            }
+            .buttonStyle(.plain)
+            .help(useCollapsibleView ? "Switch to compact view" : "Switch to collapsible view")
+        }
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.vertical, Theme.Spacing.sm)
+        .background(Theme.Colors.backgroundSecondary)
+    }
+
+    // MARK: - Collapsible File List
+
+    private var collapsibleFileList: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                ForEach(viewModel.filteredFiles) { file in
+                    CollapsibleFileView(
+                        file: file,
+                        isStaged: viewModel.isFileStaged(file),
+                        isSelected: viewModel.selectedFile?.id == file.id,
+                        viewModel: viewModel,
+                        onSelect: {
+                            viewModel.selectFile(file)
+                        },
+                        onStage: {
+                            Task {
+                                await viewModel.stageFile(file)
+                            }
+                        },
+                        onUnstage: {
+                            Task {
+                                await viewModel.unstageFile(file)
+                            }
+                        }
+                    )
+
+                    if file.id != viewModel.filteredFiles.last?.id {
+                        Divider()
+                            .padding(.leading, Theme.Spacing.md)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Compact File List
+
+    private var compactFileList: some View {
         List(viewModel.filteredFiles, selection: $viewModel.selectedFile) { file in
             FileTreeRow(
                 file: file,
