@@ -1,0 +1,6 @@
+/Users/murat/code/muka-hq/gitease/Sources/Data/DependencyInjection/ServiceContainer.swift
+/Users/murat/code/muka-hq/gitease/Sources/Data/Infrastructure/ProcessExecutor.swift
+/Users/murat/code/muka-hq/gitease/Sources/Data/Repositories/GitRepository.swift
+/Users/murat/code/muka-hq/gitease/Sources/Data/Repositories/GitRepositoryError.swift
+/Users/murat/code/muka-hq/gitease/Sources/Data/Services/Parsing/DiffParserError.swift
+/Users/murat/code/muka-hq/gitease/Sources/Data/Services/Parsing/UnifiedDiffParser.swift

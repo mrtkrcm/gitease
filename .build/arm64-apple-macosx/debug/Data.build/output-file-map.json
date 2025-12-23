@@ -1,0 +1,47 @@
+{
+  "": {
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/master.swiftdeps"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Data/DependencyInjection/ServiceContainer.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ServiceContainer.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ServiceContainer.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ServiceContainer~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ServiceContainer.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ServiceContainer.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Data/Infrastructure/ProcessExecutor.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ProcessExecutor.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ProcessExecutor.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ProcessExecutor~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ProcessExecutor.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/ProcessExecutor.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Data/Repositories/GitRepository.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepository.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepository.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepository~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepository.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepository.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Data/Repositories/GitRepositoryError.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepositoryError.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepositoryError.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepositoryError~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepositoryError.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/GitRepositoryError.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Data/Services/Parsing/DiffParserError.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/DiffParserError.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/DiffParserError.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/DiffParserError~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/DiffParserError.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/DiffParserError.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Data/Services/Parsing/UnifiedDiffParser.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/UnifiedDiffParser.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/UnifiedDiffParser.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/UnifiedDiffParser~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/UnifiedDiffParser.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Data.build/UnifiedDiffParser.dia"
+  }
+}

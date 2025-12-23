@@ -1,0 +1,103 @@
+{
+  "": {
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/master.swiftdeps"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/BranchInfo.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/BranchInfo.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/BranchInfo.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/BranchInfo~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/BranchInfo.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/BranchInfo.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffFile.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffFile.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffFile.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffFile~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffFile.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffFile.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffHunk.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffHunk.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffHunk.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffHunk~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffHunk.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffHunk.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffLine.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffLine.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffLine.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffLine~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffLine.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffLine.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffResult.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffResult.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffResult.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffResult~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffResult.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffResult.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffStatistics.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffStatistics.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffStatistics.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffStatistics~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffStatistics.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffStatistics.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/FileStatus.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/FileStatus.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/FileStatus.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/FileStatus~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/FileStatus.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/FileStatus.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/LineType.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LineType.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LineType.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LineType~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LineType.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LineType.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/RepositoryInfo.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/RepositoryInfo.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/RepositoryInfo.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/RepositoryInfo~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/RepositoryInfo.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/RepositoryInfo.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Protocols/DiffParserProtocol.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffParserProtocol.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffParserProtocol.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffParserProtocol~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffParserProtocol.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/DiffParserProtocol.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Protocols/GitRepositoryProtocol.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/GitRepositoryProtocol.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/GitRepositoryProtocol.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/GitRepositoryProtocol~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/GitRepositoryProtocol.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/GitRepositoryProtocol.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Protocols/ProcessExecutorProtocol.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/ProcessExecutorProtocol.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/ProcessExecutorProtocol.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/ProcessExecutorProtocol~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/ProcessExecutorProtocol.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/ProcessExecutorProtocol.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/Protocols/SyntaxHighlighterProtocol.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/SyntaxHighlighterProtocol.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/SyntaxHighlighterProtocol.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/SyntaxHighlighterProtocol~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/SyntaxHighlighterProtocol.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/SyntaxHighlighterProtocol.dia"
+  },
+  "/Users/murat/code/muka-hq/gitease/Sources/Domain/UseCases/LoadDiffUseCase.swift": {
+    "dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LoadDiffUseCase.d",
+    "object": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LoadDiffUseCase.swift.o",
+    "swiftmodule": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LoadDiffUseCase~partial.swiftmodule",
+    "swift-dependencies": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LoadDiffUseCase.swiftdeps",
+    "diagnostics": "/Users/murat/code/muka-hq/gitease/.build/arm64-apple-macosx/debug/Domain.build/LoadDiffUseCase.dia"
+  }
+}

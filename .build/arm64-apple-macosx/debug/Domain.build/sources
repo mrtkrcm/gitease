@@ -1,0 +1,14 @@
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/BranchInfo.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffFile.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffHunk.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffLine.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffResult.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/DiffStatistics.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/FileStatus.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/LineType.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Entities/RepositoryInfo.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Protocols/DiffParserProtocol.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Protocols/GitRepositoryProtocol.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Protocols/ProcessExecutorProtocol.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/Protocols/SyntaxHighlighterProtocol.swift
+/Users/murat/code/muka-hq/gitease/Sources/Domain/UseCases/LoadDiffUseCase.swift
