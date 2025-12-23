@@ -13,25 +13,45 @@ public struct DiffReviewView: View {
     }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            // Main content area with split view
-            NavigationSplitView {
-                // Left sidebar: File tree
-                FileTreeView(viewModel: viewModel)
-                    .navigationSplitViewColumnWidth(min: 200, ideal: 300, max: 400)
-            } detail: {
-                // Right detail: Diff viewer
-                DiffDetailView(viewModel: viewModel)
+        ZStack {
+            VStack(spacing: 0) {
+                // Main content area with split view
+                NavigationSplitView {
+                    // Left sidebar: File tree
+                    FileTreeView(viewModel: viewModel)
+                        .navigationSplitViewColumnWidth(min: 200, ideal: 300, max: 400)
+                } detail: {
+                    // Right detail: Diff viewer
+                    DiffDetailView(viewModel: viewModel)
+                }
+                .navigationSplitViewStyle(.balanced)
+
+                Divider()
+
+                // Bottom status bar
+                StatusBar(viewModel: viewModel)
             }
-            .navigationSplitViewStyle(.balanced)
+            .disabled(viewModel.isLoading)
 
-            Divider()
-
-            // Bottom status bar
-            StatusBar(viewModel: viewModel)
+            // Loading overlay
+            if viewModel.isLoading {
+                ProgressOverlay(
+                    progress: viewModel.loadingProgress,
+                    message: "Loading diff..."
+                )
+            }
         }
         .task {
             await viewModel.loadDiff(repositoryPath: repositoryPath)
+        }
+        .alert("Error", isPresented: .constant(viewModel.errorMessage != nil)) {
+            Button("OK") {
+                viewModel.errorMessage = nil
+            }
+        } message: {
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+            }
         }
         .toolbar {
             ToolbarItem(placement: .automatic) {
@@ -378,6 +398,36 @@ struct DiffDetailView: View {
         case .deletion: Color.red.opacity(0.1)
         case .context: Color.clear
         case .noNewlineAtEOF: Color.clear
+        }
+    }
+}
+
+/// Progress overlay for loading operations
+struct ProgressOverlay: View {
+    let progress: Double
+    let message: String
+
+    var body: some View {
+        ZStack {
+            // Semi-transparent background
+            Color.black.opacity(0.3)
+                .ignoresSafeArea()
+
+            // Progress card
+            VStack(spacing: Theme.Spacing.lg) {
+                ProgressView(value: progress, total: 1.0)
+                    .progressViewStyle(.linear)
+                    .tint(Theme.Colors.textPrimary)
+                    .frame(width: 200)
+
+                Text(message)
+                    .font(Theme.Typography.callout)
+                    .foregroundStyle(Theme.Colors.textPrimary)
+            }
+            .padding(Theme.Spacing.xl)
+            .background(.ultraThinMaterial)
+            .cornerRadius(Theme.CornerRadius.large)
+            .shadow(radius: 10)
         }
     }
 }

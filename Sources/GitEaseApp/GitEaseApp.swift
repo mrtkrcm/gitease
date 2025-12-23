@@ -51,9 +51,9 @@ struct ContentView: View {
             }
         }
         .task {
-            // Initialize view model on main actor
+            // Initialize view model on main actor with cached use case
             viewModel = DiffReviewViewModel(
-                loadDiffUseCase: container.loadDiffUseCase,
+                loadDiffUseCase: container.loadDiffWithCacheUseCase,
                 transformToSideBySideUseCase: container.transformToSideBySideUseCase,
                 stageFileUseCase: container.stageFileUseCase,
                 unstageFileUseCase: container.unstageFileUseCase

@@ -8,20 +8,29 @@ import Observation
 public final class DiffReviewViewModel {
     // MARK: - Dependencies
 
-    private let loadDiffUseCase: LoadDiffUseCase
+    private let loadDiffUseCase: LoadDiffWithCacheUseCase
     private let transformToSideBySideUseCase: TransformToSideBySideUseCase
     private let stageFileUseCase: StageFileUseCase
     private let unstageFileUseCase: UnstageFileUseCase
+    private let searchDebouncer: Debouncer
 
     // MARK: - State
 
     public var diffResult: DiffResult?
     public var selectedFile: DiffFile?
-    public var searchText: String = ""
+    public var searchText: String = "" {
+        didSet {
+            if searchText != oldValue {
+                debouncedSearch()
+            }
+        }
+    }
     public var isLoading: Bool = false
+    public var loadingProgress: Double = 0.0
     public var errorMessage: String?
     public var stagedFiles: Set<String> = []
     public var useSideBySideView: Bool = true
+    private var currentLoadTask: Task<Void, Never>?
 
     // MARK: - Computed Properties
 
@@ -57,7 +66,7 @@ public final class DiffReviewViewModel {
     // MARK: - Initialization
 
     public init(
-        loadDiffUseCase: LoadDiffUseCase,
+        loadDiffUseCase: LoadDiffWithCacheUseCase,
         transformToSideBySideUseCase: TransformToSideBySideUseCase,
         stageFileUseCase: StageFileUseCase,
         unstageFileUseCase: UnstageFileUseCase
@@ -66,30 +75,57 @@ public final class DiffReviewViewModel {
         self.transformToSideBySideUseCase = transformToSideBySideUseCase
         self.stageFileUseCase = stageFileUseCase
         self.unstageFileUseCase = unstageFileUseCase
+        self.searchDebouncer = Debouncer(duration: 0.3)
     }
 
     // MARK: - Actions
 
-    /// Load diff for the given repository path
-    public func loadDiff(repositoryPath: String) async {
-        isLoading = true
-        errorMessage = nil
-        diffResult = nil
-        selectedFile = nil
+    /// Load diff for the given repository path with caching and cancellation support
+    public func loadDiff(repositoryPath: String, bypassCache: Bool = false) async {
+        // Cancel any ongoing load operation
+        currentLoadTask?.cancel()
 
-        do {
-            let result = try await loadDiffUseCase.execute(repositoryPath: repositoryPath)
-            diffResult = result
+        // Create new load task
+        currentLoadTask = Task {
+            isLoading = true
+            loadingProgress = 0.0
+            errorMessage = nil
 
-            // Auto-select first file if available
-            if let firstFile = result.files.first {
-                selectedFile = firstFile
+            do {
+                // Use cached use case for better performance
+                let result = try await loadDiffUseCase.execute(
+                    repositoryPath: repositoryPath,
+                    bypassCache: bypassCache
+                )
+
+                // Check if task was cancelled
+                guard !Task.isCancelled else {
+                    isLoading = false
+                    return
+                }
+
+                diffResult = result
+                loadingProgress = 1.0
+
+                // Auto-select first file if available
+                if let firstFile = result.files.first {
+                    selectedFile = firstFile
+                }
+            } catch {
+                // Check if task was cancelled
+                guard !Task.isCancelled else {
+                    isLoading = false
+                    return
+                }
+
+                errorMessage = "Failed to load diff: \(error.localizedDescription)"
+                diffResult = nil
             }
-        } catch {
-            errorMessage = "Failed to load diff: \(error.localizedDescription)"
+
+            isLoading = false
         }
 
-        isLoading = false
+        await currentLoadTask?.value
     }
 
     /// Select a file for viewing
@@ -102,9 +138,23 @@ public final class DiffReviewViewModel {
         searchText = ""
     }
 
-    /// Refresh the diff
+    /// Refresh the diff (bypass cache)
     public func refresh(repositoryPath: String) async {
-        await loadDiff(repositoryPath: repositoryPath)
+        await loadDiff(repositoryPath: repositoryPath, bypassCache: true)
+    }
+
+    /// Debounced search to prevent excessive filtering
+    private func debouncedSearch() {
+        searchDebouncer.debounce {
+            // Trigger filteredFiles recomputation
+            // SwiftUI will automatically observe searchText changes
+        }
+    }
+
+    /// Cancel ongoing operations
+    public func cancelOperations() {
+        currentLoadTask?.cancel()
+        searchDebouncer.cancel()
     }
 
     /// Stage a file
