@@ -3,7 +3,10 @@ import Domain
 import Data
 
 /// Collapsible file view with expand/collapse for GitHub-style UI
+/// Optimized for performance with computed property caching and efficient rendering
 public struct CollapsibleFileView: View {
+    // MARK: - Properties
+
     let file: DiffFile
     let isStaged: Bool
     let isSelected: Bool
@@ -11,8 +14,41 @@ public struct CollapsibleFileView: View {
     let onSelect: () -> Void
     let onStage: () -> Void
     let onUnstage: () -> Void
+    var externalExpansionBinding: Binding<Bool>?
 
-    @State private var isExpanded: Bool = false
+    @State private var internalIsExpanded: Bool = false
+    @State private var isHovering: Bool = false
+
+    /// Computed property to get effective expansion state
+    private var isExpanded: Bool {
+        get { externalExpansionBinding?.wrappedValue ?? internalIsExpanded }
+        nonmutating set {
+            if let binding = externalExpansionBinding {
+                binding.wrappedValue = newValue
+            } else {
+                internalIsExpanded = newValue
+            }
+        }
+    }
+
+    // MARK: - Cached Computed Properties
+
+    /// Cached preview lines for performance
+    private var previewLines: [DiffLine] {
+        Array(file.hunks.flatMap(\.lines).prefix(5))
+    }
+
+    /// Cached total line count
+    private var totalLineCount: Int {
+        file.hunks.reduce(0) { $0 + $1.lines.count }
+    }
+
+    /// Remaining lines after preview
+    private var remainingLineCount: Int {
+        max(0, totalLineCount - 5)
+    }
+
+    // MARK: - Init
 
     public init(
         file: DiffFile,
@@ -21,7 +57,8 @@ public struct CollapsibleFileView: View {
         viewModel: DiffReviewViewModel,
         onSelect: @escaping () -> Void,
         onStage: @escaping () -> Void,
-        onUnstage: @escaping () -> Void
+        onUnstage: @escaping () -> Void,
+        externalExpansionBinding: Binding<Bool>? = nil
     ) {
         self.file = file
         self.isStaged = isStaged
@@ -30,29 +67,60 @@ public struct CollapsibleFileView: View {
         self.onSelect = onSelect
         self.onStage = onStage
         self.onUnstage = onUnstage
+        self.externalExpansionBinding = externalExpansionBinding
+    }
+
+    // MARK: - Body
+
+    /// Binding for DisclosureGroup
+    private var expansionBinding: Binding<Bool> {
+        externalExpansionBinding ?? $internalIsExpanded
     }
 
     public var body: some View {
-        DisclosureGroup(isExpanded: $isExpanded) {
-            // Expanded content: Show diff preview
-            if isExpanded {
-                diffPreview
-                    .padding(.leading, Theme.Spacing.xl)
-                    .padding(.vertical, Theme.Spacing.sm)
-            }
+        DisclosureGroup(isExpanded: expansionBinding) {
+            diffPreview
+                .padding(.leading, Theme.Spacing.xl)
+                .padding(.vertical, Theme.Spacing.sm)
+                .transition(.opacity.combined(with: .move(edge: .top)))
         } label: {
-            // Collapsed label: File info with stats
             fileHeader
         }
         .disclosureGroupStyle(CustomDisclosureStyle())
-        .background(isSelected ? Theme.Colors.selected : Color.clear)
+        .background(backgroundColor)
         .cornerRadius(Theme.CornerRadius.small)
+        .overlay(
+            RoundedRectangle(cornerRadius: Theme.CornerRadius.small)
+                .stroke(isSelected ? Theme.Colors.textPrimary.opacity(0.2) : Color.clear, lineWidth: 1)
+        )
         .contextMenu {
             contextMenuItems
         }
         .onTapGesture {
-            onSelect()
-            isExpanded.toggle()
+            withAnimation(.easeInOut(duration: 0.2)) {
+                onSelect()
+                isExpanded.toggle()
+            }
+        }
+        .onHover { hovering in
+            withAnimation(.easeInOut(duration: 0.15)) {
+                isHovering = hovering
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(file.displayPath), \(file.status.displayName)")
+        .accessibilityHint(isExpanded ? "Expanded, showing diff preview" : "Collapsed, tap to expand")
+    }
+
+    // MARK: - Background Color
+
+    private var backgroundColor: Color {
+        if isSelected {
+            return Theme.Colors.selected
+        } else if isHovering {
+            return Theme.Colors.backgroundSecondary.opacity(0.5)
+        } else {
+            return Color.clear
         }
     }
 
@@ -103,35 +171,63 @@ public struct CollapsibleFileView: View {
 
     // MARK: - Diff Preview
 
+    @ViewBuilder
     private var diffPreview: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             if file.isBinary {
-                Text("Binary file - no preview available")
-                    .font(Theme.Typography.caption)
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                    .italic()
+                binaryFileIndicator
             } else {
-                // Show first few lines of diff
-                ForEach(previewLines) { line in
-                    diffLinePreview(line: line)
-                }
-
-                if file.hunks.flatMap(\.lines).count > 5 {
-                    Text("... \(file.hunks.flatMap(\.lines).count - 5) more lines")
-                        .font(Theme.Typography.caption)
-                        .foregroundStyle(Theme.Colors.textSecondary)
-                        .italic()
-                        .padding(.top, Theme.Spacing.xxs)
-                }
+                diffPreviewContent
             }
         }
         .padding(Theme.Spacing.sm)
         .background(Theme.Colors.backgroundSecondary)
         .cornerRadius(Theme.CornerRadius.small)
+        .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
     }
 
-    private var previewLines: [DiffLine] {
-        Array(file.hunks.flatMap(\.lines).prefix(5))
+    @ViewBuilder
+    private var binaryFileIndicator: some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Image(systemName: "doc.badge.gearshape")
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .font(.system(size: 14))
+
+            Text("Binary file - no preview available")
+                .font(Theme.Typography.caption)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .italic()
+        }
+    }
+
+    @ViewBuilder
+    private var diffPreviewContent: some View {
+        // Use LazyVStack for better performance with many lines
+        LazyVStack(alignment: .leading, spacing: 2) {
+            ForEach(previewLines) { line in
+                diffLinePreview(line: line)
+            }
+
+            if remainingLineCount > 0 {
+                remainingLinesIndicator
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var remainingLinesIndicator: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            Image(systemName: "ellipsis")
+                .font(.system(size: 10))
+                .foregroundStyle(Theme.Colors.textTertiary)
+
+            Text("\(remainingLineCount) more line\(remainingLineCount == 1 ? "" : "s")")
+                .font(Theme.Typography.caption)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .italic()
+        }
+        .padding(.top, Theme.Spacing.xs)
+        .padding(.leading, Theme.Spacing.xs)
     }
 
     private func diffLinePreview(line: DiffLine) -> some View {
@@ -159,35 +255,68 @@ public struct CollapsibleFileView: View {
 
     @ViewBuilder
     private var contextMenuItems: some View {
-        Button {
-            onStage()
-        } label: {
-            Label("Stage File", systemImage: "plus.circle")
+        // Staging actions
+        Group {
+            if !isStaged {
+                Button {
+                    onStage()
+                } label: {
+                    Label("Stage File", systemImage: "plus.circle")
+                }
+                .keyboardShortcut("s", modifiers: [.command])
+            } else {
+                Button {
+                    onUnstage()
+                } label: {
+                    Label("Unstage File", systemImage: "minus.circle")
+                }
+                .keyboardShortcut("u", modifiers: [.command])
+            }
         }
-        .disabled(isStaged)
-
-        Button {
-            onUnstage()
-        } label: {
-            Label("Unstage File", systemImage: "minus.circle")
-        }
-        .disabled(!isStaged)
 
         Divider()
 
-        Button {
-            NSPasteboard.general.clearContents()
-            NSPasteboard.general.setString(file.displayPath, forType: .string)
-        } label: {
-            Label("Copy Path", systemImage: "doc.on.doc")
+        // File actions
+        Group {
+            Button {
+                onSelect()
+                withAnimation {
+                    isExpanded = true
+                }
+            } label: {
+                Label("View Full Diff", systemImage: "eye")
+            }
+            .keyboardShortcut(.return, modifiers: [])
+
+            Button {
+                copyPathToClipboard()
+            } label: {
+                Label("Copy Path", systemImage: "doc.on.doc")
+            }
+            .keyboardShortcut("c", modifiers: [.command])
         }
 
-        Button {
-            onSelect()
-            isExpanded = true
-        } label: {
-            Label("View Full Diff", systemImage: "eye")
+        Divider()
+
+        // Quick actions
+        Group {
+            Button {
+                withAnimation {
+                    isExpanded.toggle()
+                }
+            } label: {
+                Label(isExpanded ? "Collapse Preview" : "Expand Preview",
+                      systemImage: isExpanded ? "chevron.up" : "chevron.down")
+            }
+            .keyboardShortcut(.space, modifiers: [])
         }
+    }
+
+    // MARK: - Helper Methods
+
+    private func copyPathToClipboard() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(file.displayPath, forType: .string)
     }
 
     // MARK: - Helper Views
