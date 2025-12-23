@@ -1,0 +1,59 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+*.xcodeproj
+xcuserdata/
+DerivedData/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+project.xcworkspace/
+xcuserdata/
+*.moved-aside
+
+# Swift - Package Manager
+Package.resolved
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.o
+*.lo
+*.la
+*.al
+.libs
+*.so
+*.dylib
+*.a
+
+# Test artifacts
+*.gcno
+*.gcda
+*.dSYM
+*.profraw
+*.profdata
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Documentation build artifacts (optional - uncomment if using DocC)
+# .docc-build/

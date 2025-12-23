@@ -1,5 +1,0 @@
-// Original line 1
-// Line that will be deleted
-// Original line 3
-// Another deletion
-// Original line 5
