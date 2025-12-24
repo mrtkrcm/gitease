@@ -1,12 +1,10 @@
-import Testing
+import XCTest
 @testable import Domain
 
-@Suite("TransformToSideBySideUseCase Tests")
-struct TransformToSideBySideUseCaseTests {
+final class TransformToSideBySideUseCaseTests: XCTestCase {
     let useCase = TransformToSideBySideUseCase()
 
-    @Test("Transforms context lines correctly")
-    func transformsContextLines() {
+    func testTransformsContextLines() {
         // Given
         let hunk = DiffHunk(
             oldStart: 1,
@@ -32,16 +30,15 @@ struct TransformToSideBySideUseCaseTests {
         let result = useCase.execute(file: file)
 
         // Then
-        #expect(result.count == 3)
-        #expect(result[0].leftLineNumber == 1)
-        #expect(result[0].rightLineNumber == 1)
-        #expect(result[0].leftContent == "line 1")
-        #expect(result[0].rightContent == "line 1")
-        #expect(result[0].type == .context)
+        XCTAssertEqual(result.count, 3)
+        XCTAssertEqual(result[0].leftLineNumber, 1)
+        XCTAssertEqual(result[0].rightLineNumber, 1)
+        XCTAssertEqual(result[0].leftContent, "line 1")
+        XCTAssertEqual(result[0].rightContent, "line 1")
+        XCTAssertEqual(result[0].type, .context)
     }
 
-    @Test("Transforms additions correctly")
-    func transformsAdditions() {
+    func testTransformsAdditions() {
         // Given
         let hunk = DiffHunk(
             oldStart: 1,
@@ -66,16 +63,15 @@ struct TransformToSideBySideUseCaseTests {
         let result = useCase.execute(file: file)
 
         // Then
-        #expect(result.count == 2)
-        #expect(result[1].leftLineNumber == nil)
-        #expect(result[1].rightLineNumber == 2)
-        #expect(result[1].leftContent == nil)
-        #expect(result[1].rightContent == "new line")
-        #expect(result[1].type == .addition)
+        XCTAssertEqual(result.count, 2)
+        XCTAssertEqual(result[1].leftLineNumber, nil)
+        XCTAssertEqual(result[1].rightLineNumber, 2)
+        XCTAssertEqual(result[1].leftContent, nil)
+        XCTAssertEqual(result[1].rightContent, "new line")
+        XCTAssertEqual(result[1].type, .addition)
     }
 
-    @Test("Transforms deletions correctly")
-    func transformsDeletions() {
+    func testTransformsDeletions() {
         // Given
         let hunk = DiffHunk(
             oldStart: 1,
@@ -100,16 +96,15 @@ struct TransformToSideBySideUseCaseTests {
         let result = useCase.execute(file: file)
 
         // Then
-        #expect(result.count == 2)
-        #expect(result[1].leftLineNumber == 2)
-        #expect(result[1].rightLineNumber == nil)
-        #expect(result[1].leftContent == "deleted line")
-        #expect(result[1].rightContent == nil)
-        #expect(result[1].type == .deletion)
+        XCTAssertEqual(result.count, 2)
+        XCTAssertEqual(result[1].leftLineNumber, 2)
+        XCTAssertEqual(result[1].rightLineNumber, nil)
+        XCTAssertEqual(result[1].leftContent, "deleted line")
+        XCTAssertEqual(result[1].rightContent, nil)
+        XCTAssertEqual(result[1].type, .deletion)
     }
 
-    @Test("Detects modifications (deletion + addition)")
-    func detectsModifications() {
+    func testDetectsModifications() {
         // Given
         let hunk = DiffHunk(
             oldStart: 1,
@@ -134,16 +129,15 @@ struct TransformToSideBySideUseCaseTests {
         let result = useCase.execute(file: file)
 
         // Then
-        #expect(result.count == 1)
-        #expect(result[0].leftLineNumber == 1)
-        #expect(result[0].rightLineNumber == 1)
-        #expect(result[0].leftContent == "old content")
-        #expect(result[0].rightContent == "new content")
-        #expect(result[0].hasChanges == true)
+        XCTAssertEqual(result.count, 1)
+        XCTAssertEqual(result[0].leftLineNumber, 1)
+        XCTAssertEqual(result[0].rightLineNumber, 1)
+        XCTAssertEqual(result[0].leftContent, "old content")
+        XCTAssertEqual(result[0].rightContent, "new content")
+        XCTAssertTrue(result[0].hasChanges)
     }
 
-    @Test("Handles empty file")
-    func handlesEmptyFile() {
+    func testHandlesEmptyFile() {
         // Given
         let file = DiffFile(
             oldPath: "test.swift",
@@ -156,6 +150,6 @@ struct TransformToSideBySideUseCaseTests {
         let result = useCase.execute(file: file)
 
         // Then
-        #expect(result.isEmpty)
+        XCTAssertTrue(result.isEmpty)
     }
 }

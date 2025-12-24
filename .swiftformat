@@ -1,0 +1,7 @@
+--swiftversion 6.0
+--indent 4
+--maxwidth 120
+--imports sorted
+--header "Copyright (c) 2025 GitEase. All rights reserved."
+--exclude .build,Package.swift
+--rules indent,linebreaks,redundantSelf,redundantFileprivate,sortedImports,spaceAroundOperators,spaceInsideBraces,spaceInsideParens,trailingWhitespace,void,wrapArguments

@@ -1,10 +1,8 @@
-import Testing
+import XCTest
 @testable import Domain
 
-@Suite("LoadDiffUseCase Tests")
-struct LoadDiffUseCaseTests {
-    @Test("Calculates statistics correctly")
-    func calculatesStatistics() async throws {
+final class LoadDiffUseCaseTests: XCTestCase {
+    func testCalculatesStatistics() async throws {
         // Given
         let mockRepository = MockGitRepository()
         let useCase = LoadDiffUseCase(repository: mockRepository)
@@ -13,14 +11,13 @@ struct LoadDiffUseCaseTests {
         let result = try await useCase.execute(repositoryPath: "/test/repo")
 
         // Then
-        #expect(result.statistics.filesChanged == 2)
-        #expect(result.statistics.linesAdded == 15)
-        #expect(result.statistics.linesDeleted == 5)
-        #expect(result.statistics.totalLinesChanged == 20)
+        XCTAssertEqual(result.statistics.filesChanged, 2)
+        XCTAssertEqual(result.statistics.linesAdded, 15)
+        XCTAssertEqual(result.statistics.linesDeleted, 5)
+        XCTAssertEqual(result.statistics.totalLinesChanged, 20)
     }
 
-    @Test("Returns repository info")
-    func returnsRepositoryInfo() async throws {
+    func testReturnsRepositoryInfo() async throws {
         // Given
         let mockRepository = MockGitRepository()
         let useCase = LoadDiffUseCase(repository: mockRepository)
@@ -29,13 +26,12 @@ struct LoadDiffUseCaseTests {
         let result = try await useCase.execute(repositoryPath: "/test/repo")
 
         // Then
-        #expect(result.repositoryInfo.currentBranch.name == "feature")
-        #expect(result.repositoryInfo.baseBranch.name == "main")
-        #expect(result.repositoryInfo.path == "/test/repo")
+        XCTAssertEqual(result.repositoryInfo.currentBranch.name, "feature")
+        XCTAssertEqual(result.repositoryInfo.baseBranch.name, "main")
+        XCTAssertEqual(result.repositoryInfo.path, "/test/repo")
     }
 
-    @Test("Handles empty diff")
-    func handlesEmptyDiff() async throws {
+    func testHandlesEmptyDiff() async throws {
         // Given
         let mockRepository = MockGitRepositoryEmpty()
         let useCase = LoadDiffUseCase(repository: mockRepository)
@@ -44,9 +40,9 @@ struct LoadDiffUseCaseTests {
         let result = try await useCase.execute(repositoryPath: "/test/repo")
 
         // Then
-        #expect(result.files.isEmpty)
-        #expect(result.statistics.filesChanged == 0)
-        #expect(result.hasChanges == false)
+        XCTAssertTrue(result.files.isEmpty)
+        XCTAssertEqual(result.statistics.filesChanged, 0)
+        XCTAssertFalse(result.hasChanges)
     }
 }
 

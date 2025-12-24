@@ -41,15 +41,28 @@ let package = Package(
             swiftSettings: [.enableExperimentalFeature("StrictConcurrency")]
         ),
 
+        // Test Support Module
+        .target(
+            name: "TestSupport",
+            dependencies: ["Domain", "Data"],
+            path: "Tests/TestSupport",
+            swiftSettings: [.enableExperimentalFeature("StrictConcurrency")]
+        ),
+
         // Tests
         .testTarget(
             name: "DomainTests",
-            dependencies: ["Domain"],
+            dependencies: ["Domain", "TestSupport"],
             swiftSettings: [.enableExperimentalFeature("StrictConcurrency")]
         ),
         .testTarget(
             name: "DataTests",
-            dependencies: ["Data", "Domain"],
+            dependencies: ["Data", "Domain", "TestSupport"],
+            swiftSettings: [.enableExperimentalFeature("StrictConcurrency")]
+        ),
+        .testTarget(
+            name: "PresentationTests",
+            dependencies: ["GitEaseApp", "Domain", "TestSupport"],
             swiftSettings: [.enableExperimentalFeature("StrictConcurrency")]
         ),
     ]

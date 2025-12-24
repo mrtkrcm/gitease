@@ -4,22 +4,29 @@ import AppKit
 import Domain
 
 /// Syntax highlighter using Highlightr library
-public struct SyntaxHighlighter: SyntaxHighlighterProtocol, Sendable {
+/// Refactored to an actor for thread safety and to reuse the Highlightr instance
+public actor SyntaxHighlighter: SyntaxHighlighterProtocol {
     private let theme: String
+    private let highlightr: Highlightr?
 
     public init(theme: String = "github") {
         self.theme = theme
+        self.highlightr = Highlightr()
+        self.highlightr?.setTheme(to: theme)
     }
 
     public func highlight(code: String, language: String) -> NSAttributedString {
-        // Create highlightr instance per call for thread safety
-        let highlightr = Highlightr()!
-        highlightr.setTheme(to: theme)
+        guard let highlightr = highlightr else {
+            return NSAttributedString(string: code)
+        }
 
         return highlightr.highlight(code, as: language) ??
             NSAttributedString(string: code)
     }
 }
+
+// NSAttributedString is immutable and safe to send across actors for our usage
+extension NSAttributedString: @unchecked @retroactive Sendable {}
 
 /// Language detector based on file extension
 public struct LanguageDetector: Sendable {

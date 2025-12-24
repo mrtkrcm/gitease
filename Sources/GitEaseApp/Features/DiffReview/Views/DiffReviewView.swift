@@ -7,6 +7,8 @@ public struct DiffReviewView: View {
     @Bindable var viewModel: DiffReviewViewModel
     let repositoryPath: String
 
+    @State private var eventMonitor: Any?
+
     public init(viewModel: DiffReviewViewModel, repositoryPath: String) {
         self.viewModel = viewModel
         self.repositoryPath = repositoryPath
@@ -79,9 +81,15 @@ public struct DiffReviewView: View {
         }
         .onAppear {
             // Add keyboard shortcuts
-            NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            eventMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
                 handleKeyPress(event)
                 return event
+            }
+        }
+        .onDisappear {
+            if let monitor = eventMonitor {
+                NSEvent.removeMonitor(monitor)
+                eventMonitor = nil
             }
         }
     }

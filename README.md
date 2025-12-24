@@ -1,32 +1,43 @@
-# GitEase - Native macOS Code Review App
+# GitEase
 
-## Overview
-GitEase is a native macOS application for one-command code reviews with a beautiful GUI.
+**GitEase** is a blazing fast, native macOS Git client built with SwiftUI and Swift 6 concurrency.
+
+![Swift 6](https://img.shields.io/badge/Swift-6.0-orange?logo=swift)
+![Platform](https://img.shields.io/badge/Platform-macOS%2015.0-lightgrey?logo=apple)
+![License](https://img.shields.io/badge/License-MIT-blue)
+![Build](https://github.com/muka-hq/gitease/actions/workflows/ci.yml/badge.svg)
 
 ## Features
-- 🚀 One command: `gitease .` launches native GUI
-- 📁 Collapsible file tree with status icons
-- 🎨 Syntax-highlighted side-by-side diffs
-- 🔍 Real-time search and filtering
-- 📊 Statistics and branch comparison
-- ⚡ Built with Swift 6.0 strict concurrency
-- 🏗️ Clean Architecture pattern
 
-## Quick Start
+- ⚡️ **Blazing Fast**: Built with Swift 6 actors for optimal performance.
+- 🎨 **Modern UI**: Native macOS design with SwiftUI.
+- 🔄 **Unified & Side-by-Side Diff**: View changes your way.
+- 📦 **Git Staging**: Easy stage/unstage workflow.
+- 🖋️ **Syntax Highlighting**: Supports 30+ languages.
+
+## Installation
+
+Currently in active development. Clone and build from source.
+
 ```bash
-# In any git repository
-gitease .
+git clone https://github.com/muka-hq/gitease.git
+cd gitease
+make setup
+open Package.swift
 ```
 
-## Architecture
-- **Domain Layer**: Pure Swift, zero dependencies
-- **Data Layer**: Git integration, diff parsing
-- **Presentation Layer**: SwiftUI with @Observable
-- **CLI**: Command line interface
+## Documentation
 
-## Tech Stack
-- Swift 6.0 with strict concurrency
-- SwiftUI for native macOS UI
-- Actors for thread safety
-- Protocol-oriented design
-- Clean Architecture
+See [docs/README.md](docs/README.md) for detailed documentation.
+
+- [Architecture](docs/architecture/README.md)
+- [Development Setup](docs/development/setup.md)
+- [Changelog](CHANGELOG.md)
+
+## Contributing
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

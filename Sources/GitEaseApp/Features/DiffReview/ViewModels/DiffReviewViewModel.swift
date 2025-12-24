@@ -18,6 +18,7 @@ public final class DiffReviewViewModel {
 
     public var diffResult: DiffResult?
     public var selectedFile: DiffFile?
+    public var sideBySideLines: [SideBySideLine] = []
     public var searchText: String = "" {
         didSet {
             if searchText != oldValue {
@@ -31,6 +32,7 @@ public final class DiffReviewViewModel {
     public var stagedFiles: Set<String> = []
     public var useSideBySideView: Bool = true
     private var currentLoadTask: Task<Void, Never>?
+    private var currentSideBySideTask: Task<Void, Never>?
 
     // MARK: - Computed Properties
 
@@ -109,7 +111,7 @@ public final class DiffReviewViewModel {
 
                 // Auto-select first file if available
                 if let firstFile = result.files.first {
-                    selectedFile = firstFile
+                    selectFile(firstFile)
                 }
             } catch {
                 // Check if task was cancelled
@@ -131,9 +133,39 @@ public final class DiffReviewViewModel {
     /// Select a file for viewing
     public func selectFile(_ file: DiffFile) {
         selectedFile = file
+        calculateSideBySideLines(for: file)
     }
 
-    /// Clear search text
+            /// Calculate side-by-side lines in background
+
+            private func calculateSideBySideLines(for file: DiffFile) {
+
+                currentSideBySideTask?.cancel()
+
+                sideBySideLines = []
+
+
+
+                currentSideBySideTask = Task { [transformToSideBySideUseCase] in
+
+                    let lines = await Task.detached(priority: .userInitiated) {
+
+                        transformToSideBySideUseCase.execute(file: file)
+
+                    }.value
+
+
+
+                    guard !Task.isCancelled else { return }
+
+                    self.sideBySideLines = lines
+
+                }
+
+            }
+
+
+        /// Clear search text
     public func clearSearch() {
         searchText = ""
     }
@@ -154,6 +186,7 @@ public final class DiffReviewViewModel {
     /// Cancel ongoing operations
     public func cancelOperations() {
         currentLoadTask?.cancel()
+        currentSideBySideTask?.cancel()
         searchDebouncer.cancel()
     }
 
@@ -186,8 +219,7 @@ public final class DiffReviewViewModel {
 
     /// Transform selected file to side-by-side lines
     public func getSideBySideLines() -> [SideBySideLine] {
-        guard let file = selectedFile else { return [] }
-        return transformToSideBySideUseCase.execute(file: file)
+        return sideBySideLines
     }
 
     /// Toggle between unified and side-by-side view

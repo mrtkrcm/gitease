@@ -1,0 +1,56 @@
+disabled_rules:
+  - trailing_whitespace
+  - todo
+
+opt_in_rules:
+  - empty_count
+  - empty_string
+  - fatal_error_message
+  - file_header
+  - first_where
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - legacy_random
+  - redundant_nil_coalescing
+  - strict_file_private
+  - switch_case_alignment
+
+line_length:
+  warning: 120
+  error: 150
+
+function_body_length:
+  warning: 40
+  error: 60
+
+type_body_length:
+  warning: 300
+  error: 400
+
+file_length:
+  warning: 500
+  error: 1000
+
+custom_rules:
+  domain_isolation:
+    name: "Domain Layer Isolation"
+    regex: "import (UIKit|SwiftUI|Data)"
+    match_kinds:
+      - identifier
+    message: "Domain layer should not import UI or Data frameworks"
+    severity: error
+    included: "Sources/Domain/.*"
+
+  data_isolation:
+    name: "Data Layer Isolation"
+    regex: "import (UIKit|SwiftUI)"
+    match_kinds:
+      - identifier
+    message: "Data layer should not import UI frameworks"
+    severity: error
+    included: "Sources/Data/.*"
+
+excluded:
+  - .build
+  - Package.swift
+  - Tests
